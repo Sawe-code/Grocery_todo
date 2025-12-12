@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Grocery Bud</title>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 to-blue-50 min-h-screen">
+
+    <div class="flex flex-col items-center justify-center mt-10 min-h-screen px-4">
+
+        <div class="w-full max-w-md mb-6 space-y-2">
+            <p id="added" style="display: none;" class="py-3 px-4 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 text-center font-medium shadow-sm">Item added to the list!</p>
+            <p id="removed" style="display: none;" class="py-3 px-4 rounded-lg bg-rose-100 text-rose-800 border border-rose-200 text-center font-medium shadow-sm">Item removed!</p>
+            <p id="changed" style="display: none;" class="py-3 px-4 rounded-lg bg-amber-100 text-amber-800 border border-amber-200 text-center font-medium shadow-sm">Value Changed</p>
+        </div>
+
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-emerald-800 mb-2 tracking-tight">Grocery Bud</h1>
+            <p class="text-gray-600">Your simple grocery list manager</p>
+        </div>
+
+        <form class="flex gap-2 p-4 hidden bg-white rounded-xl shadow-md border border-emerald-100 w-full max-w-md mb-4" id="edit">
+            <input class="flex-grow text-gray-800 bg-gray-50 p-3 rounded-lg border border-emerald-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 focus:outline-none transition" type="text" id="edited" placeholder="Edit item...">
+            <button class="bg-emerald-500 hover:bg-emerald-600 text-white font-medium p-3 rounded-lg cursor-pointer transition duration-200 shadow-sm hover:shadow" type="submit">Edit</button>
+        </form>
+
+        <form class="flex gap-2 p-4 bg-white rounded-xl shadow-md border border-emerald-100 w-full max-w-md mb-8" id="form">
+            <input class="flex-grow text-gray-800 bg-gray-50 p-3 rounded-lg border border-emerald-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 focus:outline-none transition" type="text" id="grocery" placeholder="e.g. eggs">
+            <button class="bg-emerald-500 hover:bg-emerald-600 text-white font-medium p-3 rounded-lg cursor-pointer transition duration-200 shadow-sm hover:shadow" type="submit">Submit</button>
+        </form>
+
+        <div class="w-full max-w-md mb-8">
+            <div id="groceries" class="bg-white rounded-xl shadow-md border border-emerald-100 min-h-[200px] p-4">
+            </div>
+        </div>
+
+        <div class="w-full max-w-md text-center">
+            <h3 id="clear" 
+               class="text-rose-500 hover:text-rose-700 font-medium tracking-widest py-3 px-6 rounded-lg border border-rose-200 hover:border-rose-300 bg-rose-50 hover:bg-rose-100 cursor-pointer transition duration-200 inline-block" 
+               onclick="clearItems()">
+               Clear Items
+            </h3>
+        </div>
+    </div>
+    
+    <script src="./app.js"></script>
+</body>
+</html>
