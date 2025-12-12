@@ -30,6 +30,13 @@ const renderGroceries = () => {
             </div>`
     }
     document.querySelector('#groceries').innerHTML = html;
+
+    const clearBtn = document.querySelector('#clear');
+    if (groceries.length > 0) {
+        clearBtn.style.display = 'block';
+    } else {
+        clearBtn.style.display = 'none';
+    }
 }
 
 const deleteButton = (i) => {
@@ -64,10 +71,6 @@ const clearItems = () => {
     document.querySelector('#removed').style.display = 'block';
     setTimeout(() => {
         document.querySelector('#removed').style.display = 'none';
-    }, 2000);
-
-    setTimeout(() => {
-        document.querySelector('#clear').style.display = 'none';
     }, 2000);
 }
 
